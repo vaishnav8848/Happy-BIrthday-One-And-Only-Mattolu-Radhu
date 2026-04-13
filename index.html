@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Radhika | My Universe</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="vignette"></div>
+    <canvas id="starfield"></canvas>
+    
+    <div class="secret-dot" style="top: 15%; left: 10%;" onclick="revealSecret('I loved you before I even knew your name.')">✨</div>
+    <div class="secret-dot" style="top: 50%; right: 5%;" onclick="revealSecret('Every version of you is my favorite.')">✨</div>
+    <div class="secret-dot" style="bottom: 10%; left: 20%;" onclick="revealSecret('You are the answer to every prayer I never spoke.')">✨</div>
+
+    <div id="s1" class="scene active">
+        <div class="glass-box engraved-box">
+            <div class="animated-lock">❤️</div>
+            <h2 class="royal" style="font-size: 0.9rem;">The Universe of</h2>
+            <h1 class="cursive" style="font-size: 5rem;">Radhika</h1>
+            <p class="poetic">Enter your birth date to unlock the stars...</p>
+            <input type="password" id="pass" class="input-soul" placeholder="DDMMYYYY" maxlength="8">
+            <button class="btn-divine" onclick="gatekeeper()">SYNC HEARTS</button>
+            <p id="err" class="error-text">The stars remain silent. Try again.</p>
+        </div>
+    </div>
+
+    <div id="s-intro" class="scene soulful-bg">
+        <h2 class="royal" style="font-size: 1.2rem; margin-bottom: 30px;">Lost in your eyes...</h2>
+        <p class="poetic float-text" style="margin-bottom: 20px;">Tap the heartbeats to find what I saw...</p>
+        <div class="intro-hearts">
+            <div class="intro-heart" onclick="revealIntro(1, this, 'I found my peace...')">🤍</div>
+            <div class="intro-heart delay-1" onclick="revealIntro(2, this, 'I found my home...')">🤍</div>
+            <div class="intro-heart delay-2" onclick="revealIntro(3, this, 'I found my entire world.')">🤍</div>
+        </div>
+        <p id="intro-msg-1" class="cursive fade-in-msg"></p>
+        <p id="intro-msg-2" class="cursive fade-in-msg"></p>
+        <p id="intro-msg-3" class="cursive fade-in-msg glow-intense" style="font-size: 4rem;"></p>
+        <button id="btn-start-journey" class="btn-divine hide-btn" onclick="toNostalgia()">BEGIN OUR JOURNEY</button>
+    </div>
+
+    <div id="s2" class="scene">
+        <h2 class="royal">Nostalgia Lane</h2>
+        <p class="poetic float-text" style="margin-bottom: 10px;">Wipe away the golden fog to reveal the little girl who stole my heart...</p>
+        <p class="swipe-hint">✨ Swipe left & right to see more ✨</p>
+        <div class="memory-track">
+            <div class="mem-item"><img src="child1.jpg" class="img-fit"><canvas class="wipe-cvs"></canvas></div>
+            <div class="mem-item"><img src="child2.jpg" class="img-fit"><canvas class="wipe-cvs"></canvas></div>
+            <div class="mem-item"><img src="child3.jpg" class="img-fit"><canvas class="wipe-cvs"></canvas></div>
+            <div class="mem-item"><img src="child4.jpg" class="img-fit"><canvas class="wipe-cvs"></canvas></div>
+        </div>
+        <button id="next-s2" class="btn-divine hide-btn" onclick="toAdult()">WATCH HER GROW</button>
+    </div>
+
+    <div id="s3" class="scene">
+        <div class="secret-dot" style="top: 85%; right: 10%;" onclick="revealSecret('I fall for you more and more every single day.')">✨</div>
+        <h2 class="royal">Radiant Grace</h2>
+        <p class="poetic float-text">From a beautiful girl to a breathtaking woman...</p>
+        <div class="gallery-grid">
+            <div class="g-wrap"><img src="adult1.jpg" class="gallery-img g1"></div>
+            <div class="g-wrap"><img src="adult2.jpg" class="gallery-img g2"></div>
+            <div class="g-wrap"><img src="adult3.jpg" class="gallery-img g3"></div>
+            <div class="g-wrap"><img src="adult4.jpg" class="gallery-img g4"></div>
+        </div>
+        <button class="btn-divine" style="margin-top: 30px;" onclick="toMirror()">SEE US TOGETHER</button>
+    </div>
+
+    <div id="s4" class="scene">
+        <div class="secret-dot" style="bottom: 15%; left: 10%;" onclick="revealSecret('My favorite place in the world is right next to you.')">✨</div>
+        <h2 class="royal">Our Reflection</h2>
+        <p class="poetic float-text">Wipe the steamed glass to see my happiest place...</p>
+        <div class="mirror-container engraved-box">
+            <img src="hero.jpg" class="img-fit mirror-img">
+            <canvas id="mirror-cvs"></canvas>
+        </div>
+        <button id="next-s4" class="btn-divine hide-btn" onclick="toStarMap()">READ THE STARS</button>
+    </div>
+
+    <div id="s5" class="scene starry-bg">
+        <div class="shooting-star"></div><div class="shooting-star" style="top:30%; animation-delay: 2s;"></div>
+        <div class="secret-dot" style="top: 85%; right: 15%;" onclick="revealSecret('Even the stars are jealous of your glow.')">✨</div>
+        
+        <h2 class="royal" style="z-index: 11; position: absolute; top: 10%; pointer-events: none;">Our Constellation</h2>
+        <p class="poetic" style="z-index: 11; position: absolute; top: 18%; pointer-events: none;">The universe aligned so we could meet. Connect the brightest stars...</p>
+        
+        <canvas id="star-map" class="interactive-canvas"></canvas>
+    </div>
+
+    <div id="s6" class="scene">
+        <h2 class="cursive glow-intense" style="font-size:3.5rem;">Make a Wish...</h2>
+        <p class="poetic float-text" style="margin-bottom: 30px;">Tap each flame to blow out the candles...</p>
+        
+        <div class="cake-master">
+            <div class="tier tier-top">
+                <div class="candle c1"><div class="flame" onclick="blowCandle(this)"></div></div>
+                <div class="candle c2"><div class="flame" onclick="blowCandle(this)"></div></div>
+                <div class="candle c3"><div class="flame" onclick="blowCandle(this)"></div></div>
+            </div>
+            <div class="tier tier-mid"></div>
+            <div class="tier tier-bottom"></div>
+        </div>
+    </div>
+
+    <div id="s7" class="scene">
+        <div class="glass-box video-box engraved-box">
+            <video id="vid" playsinline><source src="virat.mp4" type="video/mp4"></video>
+            <div id="v-play" onclick="playStory()">TAP TO PLAY OUR STORY</div>
+        </div>
+    </div>
+
+    <div id="s8" class="scene">
+        <div class="secret-dot" style="top: 15%; left: 80%;" onclick="revealSecret('You are the magic in my mundane.')">✨</div>
+        <h2 class="royal">A Boutique of Love</h2>
+        <p class="poetic float-text" id="gift-msg">Tap the glass orbs to open your gifts...</p>
+        <div class="elegant-grid">
+            <div class="glass-orb" onclick="gift(this, '🌹', 'A garden of roses for you.')">✨</div>
+            <div class="glass-orb" style="animation-delay: 0.2s" onclick="gift(this, '🍫', 'Sweetness for my sweetest.')">✨</div>
+            <div class="glass-orb" style="animation-delay: 0.4s" onclick="gift(this, '💍', 'A promise to always protect you.')">✨</div>
+            <div class="glass-orb" style="animation-delay: 0.6s" onclick="gift(this, '🫂', 'A warm hug to hold you tight.')">✨</div>
+            <div class="glass-orb" style="animation-delay: 0.8s" onclick="gift(this, '💋', 'A million kisses, my love.')">✨</div>
+            <div class="glass-orb" style="animation-delay: 1.0s" onclick="gift(this, '👑', 'For my forever Queen.')">✨</div>
+        </div>
+        <button id="btn-final" class="btn-divine hide-btn" onclick="toTeaser()">CONTINUE</button>
+    </div>
+
+    <div id="s9" class="scene soulful-bg heartbeat-pulse">
+        <div class="golden-aura"></div>
+        <h2 class="cursive glow-intense" style="font-size: 4rem; margin-bottom: 20px;">Almost there...</h2>
+        <div class="glass-box engraved-box" style="padding: 30px;">
+            <p class="poetic float-text" style="font-size: 1.4rem; margin-bottom: 20px;">I hope you smiled and enjoyed our beautiful journey this much...</p>
+            <p class="poetic float-text" style="font-size: 1.4rem; color: var(--gold-l); animation-delay: 1s;">But wait, there is one last masterpiece waiting for you.</p>
+            <p class="poetic float-text" style="font-size: 1.2rem; margin-top: 20px; animation-delay: 1.5s;">I really hope you will like that too...</p>
+        </div>
+        <button id="btn-masterpiece" class="btn-divine hide-btn" onclick="toSanctuary()">UNLOCK THE MASTERPIECE</button>
+    </div>
+
+    <div id="s10" class="scene heartbeat-pulse">
+        <div class="secret-dot" style="top: 2%; left: 5%;" onclick="revealSecret('Forever isn\'t long enough with you.')">✨</div>
+        <div class="golden-aura"></div>
+        <div id="petal-container"></div>
+        <div class="final-container">
+            <div class="photo-frame heartbeat-shadow engraved-box">
+                <img src="first-meet.jpg" class="kiss-hero">
+            </div>
+            <h1 class="cursive text-glow glow-intense" style="font-size: 4.5rem; margin-top: 15px;">Happy Birthday, Radhu.</h1>
+            <div class="love-letter glass-box engraved-box glow-border">
+                <div id="typewriter-canvas" class="type-text final-handwriting"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="secret-modal" class="modal-overlay" onclick="this.style.display='none'">
+        <div class="modal-box engraved-box"><p id="secret-text" class="poetic" style="font-size: 1.5rem; color: var(--gold-l);"></p></div>
+    </div>
+
+    <audio id="a1" loop><source src="ankhonmeinteri.mp3"></audio>
+    <audio id="a2" loop><source src="thanjavur.mp3"></audio>
+    <audio id="a3" loop><source src="snehithane.mp3"></audio>
+    <audio id="a4" loop><source src="96.mp3"></audio>
+    <audio id="a5" loop><source src="kunfayakun.mp3"></audio>
+    <audio id="a6" loop><source src="mayajalame.mp3"></audio>
+    <audio id="sfx-pop"><source src="pop.mp3"></audio>
+    <audio id="sfx-blow"><source src="blow.mp3"></audio>
+
+    <div id="hidden-letter" style="display:none;">
+        My Dearest Radhika,<br><br>
+        Today is not just a date on a calendar. It is the day the universe aligned to give me my greatest blessing. As you read this, know that my heart beats exactly to this rhythm, beating only for you.<br><br>
+        I look back at the little girl we uncovered, the radiant woman you are today, and the memories we’ve shared in the mirror of us... and I realize I wouldn't change a single second. You are my peace. You are my <i>Kun Faya Kun</i>.<br><br>
+        Don't cry, my love. This forehead kiss is my eternal vow. I promise to wipe every tear, celebrate every victory, and love you fiercely in this lifetime and the next.<br><br>
+        Forever Yours,<br>Guddu
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
